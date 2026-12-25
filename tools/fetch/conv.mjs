@@ -1,6 +1,7 @@
+import {launch} from '../test/chrome.mjs';
 import p from 'puppeteer-core';import http from 'http';import fs from 'fs';import path from 'path';const D=process.argv[2],mode=process.argv[3];
 const s=http.createServer((q,r)=>{const u=decodeURI(q.url.split('?')[0]);const f=u.startsWith('/data/')?path.join(D,u.slice(6)):path.join('.',u);fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('js')?'text/javascript':f.endsWith('html')?'text/html':'application/octet-stream'});r.end(d);});}).listen(0);
-const b=await p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,protocolTimeout:150000,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--js-flags=--max-old-space-size=12000']});
+const b=await launch(p,{executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,protocolTimeout:150000,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--js-flags=--max-old-space-size=12000']});
 const page=async()=>{const g=await b.newPage();g.on('console',m=>/missing|rror/.test(m.text())&&!/404/.test(m.text())&&console.log('  ',m.text().slice(0,160)));await g.goto(`http://localhost:${s.address().port}/conv.html`);await g.waitForFunction('window.ok');return g};
 fs.mkdirSync(D+'/conv',{recursive:true});const w=(n,x)=>fs.writeFileSync(D+'/conv/'+n,x);
 if(mode==='people'){const P=fs.readdirSync(D+'/rbx').filter(d=>/ale_/.test(d)&&fs.statSync(D+'/rbx/'+d).isDirectory());await Promise.all([0,1,2].map(async k=>{const g=await page();for(let i=k;i<P.length;i+=3){const f=fs.readdirSync(D+'/rbx/'+P[i]);w(P[i]+'.glb',Buffer.from(await g.evaluate((u,f)=>person(u,f),`/data/rbx/${P[i]}/${P[i]}.fbx`,f),'base64'));console.log(P[i])}}));

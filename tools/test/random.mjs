@@ -4,6 +4,7 @@
 // OUT sets where failure screenshots go. CHROME sets the browser. --real turns off the debug teleports
 // (teleports are how one minute reaches all nine places). Prints PASS, or FAIL lines and the last actions; exit 1.
 // The seed fixes the choices; timing still depends on the machine, so replay a failure a few times.
+import {launch} from './chrome.mjs';
 import {execSync} from 'child_process';import fs from 'fs';import path from 'path';import http from 'http';import {fileURLToPath} from 'url';import puppeteer from 'puppeteer-core';
 const HERE=path.dirname(fileURLToPath(import.meta.url)),args=process.argv.slice(2),opt=n=>args.find(a=>a.startsWith('--'+n))?.split('=')[1];
 const SEED=+(args.find(a=>!a.startsWith('--'))??1),SECS=+(opt('secs')??60),REAL=args.includes('--real'),LOG=args.includes('--log'),OUT=process.env.OUT||path.join(HERE,'shots');
@@ -26,7 +27,7 @@ while(!ownChrome()){console.log('waiting: open your own Chrome first (ALONE=1 ov
 const CDN='https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js',online=()=>fetch(CDN,{method:'HEAD',signal:AbortSignal.timeout(8000)}).then(r=>r.ok,()=>false);
 const offline=async()=>{console.log(`STOPPED seed ${SEED}: the network is down (cannot reach the three.js CDN), nothing was tested`);await browser?.close().catch(()=>{});process.exit(3);};
 let browser;if(!await online())await offline();
-browser=await puppeteer.launch({executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist','--hide-scrollbars','--autoplay-policy=no-user-gesture-required']});
+browser=await launch(puppeteer,{executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist','--hide-scrollbars','--autoplay-policy=no-user-gesture-required']});
 setTimeout(async()=>{console.log(`FAIL seed ${SEED}: the run itself hung\n`+log.slice(-10).join('\n'));await browser.close().catch(()=>{});process.exit(1)},(SECS+90)*1000).unref();
 page=await browser.newPage();const other=await browser.newPage();await page.bringToFront();let size=[1280,760];await page.setViewport({width:size[0],height:size[1]});
 page.on('pageerror',e=>fail('pageerror '+e.message.slice(0,60),e.stack?.slice(0,700)||e.message));

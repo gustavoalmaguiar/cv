@@ -1,9 +1,10 @@
 // The percentage on the Drive button has to be honest: it starts early, never steps back, never sits still for long, and
 // follows the clock. usage: node tools/test/loading.mjs [mbit=10] [phone] [pressed]    URL=https://... tests a live site.
+import {launch} from './chrome.mjs';
 import {CH,OUT,serve} from './lib.mjs';import p from 'puppeteer-core';import fs from 'fs';
 const a=process.argv.slice(2),mbit=+(a.find(x=>+x)??10),phone=a.includes('phone'),pressed=a.includes('pressed');setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},55000).unref();
 const s=process.env.URL?null:await serve(),url=process.env.URL||`http://127.0.0.1:${s.port}/`,bad=[];
-const b=await p.launch({executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist']}),g=await b.newPage(),c=await g.createCDPSession();
+const b=await launch(p,{executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist']}),g=await b.newPage(),c=await g.createCDPSession();
 await g.setViewport(phone?{width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true}:{width:1280,height:760});g.on('pageerror',e=>bad.push(e.message));
 await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:false,latency:30,downloadThroughput:mbit*125000,uploadThroughput:mbit*125000});
 await g.evaluateOnNewDocument(()=>{const L=window.__pct=[];const look=()=>{const n=document.querySelector('.spin b');if(n){const v=parseInt(n.textContent);if(L.at(-1)?.[1]!==v)L.push([performance.now(),v]);}if(window.__game)window.__end??=performance.now();else requestAnimationFrame(look);};requestAnimationFrame(look);});

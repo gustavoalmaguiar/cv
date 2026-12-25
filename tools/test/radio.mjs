@@ -1,5 +1,6 @@
 // The truck radio and the game's sounds, in Chrome. usage: radio.mjs [play|events|tap|missing|sfx|mix]   (one part at a time)
 // Nobody can hear a test: this proves there is a signal, how loud it is and what reaches the network.
+import {launch} from './chrome.mjs';
 import {CH} from './lib.mjs';import fs from 'fs';import os from 'os';import path from 'path';import {execSync} from 'child_process';
 import {fileURLToPath} from 'url';
 // lib.mjs reads ROOT as it loads, so it is imported after ROOT is settled
@@ -11,7 +12,7 @@ const{serve}=await import('./lib.mjs');const{default:puppeteer}=await import('pu
 setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},100000).unref();
 
 const srv=await serve(),base=`http://127.0.0.1:${srv.port}/`;
-const b=await puppeteer.launch({executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy='+(part==='tap'?'document-user-activation-required':'no-user-gesture-required')]});
+const b=await launch(puppeteer,{executablePath:CH,headless:true,args:['--use-angle='+(process.platform==='darwin'?'metal':'default'),'--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy='+(part==='tap'?'document-user-activation-required':'no-user-gesture-required')]});
 const g=await b.newPage();await g.setViewport({width:1280,height:760});const errors=[],net=[];
 g.on('pageerror',e=>errors.push(e.message));g.on('console',m=>{if(m.type()==='error'&&!/favicon|404/.test(m.text()+(m.location()?.url||'')))errors.push(m.text());});
 g.on('response',async r=>{const u=r.url();if(u.startsWith('blob:')||u.startsWith('data:'))return;net.push({u,status:r.status(),type:r.headers()['content-type']||''});});
