@@ -1,12 +1,13 @@
 # Gustavo Aguiar
 
-> Engineering manager from the Azores, living in Lisbon. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, where I built the internal AI platform the whole company works with every day. I like building practical software, travelling and side quests. Raised in Porto Martins, Terceira, Azores.
+> Engineering manager who still builds. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, and I built the AI platform the whole company uses every day. From the Azores, living in Lisbon. I like practical software, travelling and side quests. Raised in Porto Martins, Terceira, Azores.
 
 The page is a small driving game on the real island of Terceira. All of its text is in the HTML.
 
 ## CV
 
 - [CV in Markdown](cv.md): the full CV
+- [CV on the page](https://gustavoaaguiar.com/#cv): the same, for people
 - [CV as PDF](cv.pdf)
 - [JSON Resume](resume.json): structured data
 - [The story](story.md): what the drive tells

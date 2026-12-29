@@ -17,18 +17,18 @@ ST=[
 ('brasil','Monte Brasil','Next','Somewhere new','I lead development, R&D and agentic engineering. Outside work I travel, because everywhere new makes me feel brand new. Exploring, building things and side quests make me love life. Got one? Take me along.')]
 MAIL,LI,GH='me@gustavoaaguiar.com','https://www.linkedin.com/in/gustavoaaguiar','https://github.com/gustavoalmaguiar'
 ROLE='Engineering Manager, Products and Platforms'
-ABOUT='Engineering manager from the Azores, living in Lisbon. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, where I built the internal AI platform the whole company works with every day. I like building practical software, travelling and side quests.'
+ABOUT='Engineering manager who still builds. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, and I built the AI platform the whole company uses every day. From the Azores, living in Lisbon. I like practical software, travelling and side quests.'
 # employer, place, from, to, [(role, from, to, [points])]
 XP=[('much. Consulting','Lisbon, Portugal','2023','Present',[
- (ROLE,'May 2026','Present',['Built the internal AI platform alone: a web app on the Claude Agent SDK that connects all internal tools and every internal and customer instance. Used daily by the entire company.','Building Shoovels, an Odoo hosting platform growing into a self-service, AI-first ERP implementation platform (work in progress).','Leading development, R&D and agentic engineering for the department.']),
- ('Engineering Manager','Jul 2025','May 2026',['Managed engineering on the delivery side, on billable client projects.']),
- ('Senior Software Engineer','Mar 2025','Jul 2025',['Initiated AI-based workflows and internal workshops, boosting engineering productivity.','Refined engineering workflows, improving team efficiency and code quality standards.','Led complex Odoo ERP projects for key clients and mentored junior engineers.']),
- ('Software Engineer','2023','Mar 2025',['Developed, customized and delivered Odoo solutions, achieving top billable rates.'])]),
+ (ROLE,'May 2026','Present',['Built the internal AI platform alone: one web app on the Claude Agent SDK, connected to every internal tool and every internal and customer instance. Everyone in the company uses it daily, and routine work is now faster and more precise.','Building Shoovels, an Odoo hosting platform in beta, with early adopters already on it. It is growing into an AI-first platform where a company can set up its whole ERP by itself.','Lead development, R&D and agentic engineering for the department.']),
+ ('Engineering Manager','Jul 2025','May 2026',['Managed 7 people on the delivery side, on billable client projects. Became manager four months after becoming senior.']),
+ ('Senior Software Engineer','Mar 2025','Jul 2025',['Led complex Odoo ERP projects for key clients and mentored junior engineers.','Introduced AI-based workflows and started internal workshops.','Reworked engineering workflows and raised code quality standards.']),
+ ('Software Engineer','2023','Mar 2025',['Built, customized and delivered Odoo solutions, with the highest percentage of billable hours in the company.'])]),
 ('Manta, an IBM Company','Lisbon, Portugal','2022','2023',[
- ('Junior Software Engineer','2022','2023',['Developed complex SQL parsers (ANTLR) and entity resolution algorithms for the core data lineage system.','Integrated advanced analytics features for predictive data movement insights.'])])]
+ ('Junior Software Engineer','2022','2023',['Wrote complex SQL parsers (ANTLR) and entity resolution algorithms for the core data lineage system.','Integrated analytics features that predict how data moves.'])])]
 EDU=('B.Eng. Computer Science','Instituto Superior Técnico, Lisbon, Portugal','2019','2022','GPA: 17/20')
-PRJ=[('A lap of Terceira','https://github.com/gustavoalmaguiar/CV','This CV as a driving game on the real island (three.js, WebAssembly, open map and satellite data).')]
-SK=[('Languages','Java, Python, JavaScript, TypeScript, C++, C#, C'),('AI','Claude Agent SDK, internal agent platforms and tooling'),('Web','React, Next.js, Vue.js, Spring Boot, REST APIs, HTML, CSS'),('Frameworks and databases','Odoo, ANTLR, SQL, PostgreSQL, H2, BigQuery, Redshift, Snowflake'),('Tools and DevOps','Git, Docker, Kubernetes, Openshift, AWS, Maven, Cypress, JMeter')]
+PRJ=[('A lap of Terceira','https://github.com/gustavoalmaguiar/CV','This CV as a driving game on the real island. Play it at gustavoaaguiar.com. Public code, built with three.js, WebAssembly and open map and satellite data.')]
+SK=[('Languages','Java, Python, JavaScript, TypeScript, C++, C#, C'),('AI','Claude Agent SDK, internal agent platforms and tooling'),('Web','React, Next.js, Vue.js, Spring Boot, REST APIs, HTML, CSS'),('Frameworks and databases','Odoo, ANTLR, SQL, PostgreSQL, H2, BigQuery, Redshift, Snowflake'),('Tools and DevOps','Git, Docker, Kubernetes, OpenShift, AWS, Maven, Cypress, JMeter')]
 pname=lambda n,u:f'<a href="{u}">{E(n)}</a>' if u else f'<b>{E(n)}</b>'
 show=lambda u:u.replace('https://www.','').replace('https://','')
 CR=[('Hatchback, Punto, compact, van and two sedans','Daniel Zhabotinsky','cars'),("Pickup, “Lightbody Pickup ’85”",'Daniel Zhabotinsky','67beae18'),('Airbus A320','TonyWony','09d40879'),('Dash 8 Q400','TonyWony','140a2d76'),('Radio tower','Gunnar Correa','b179114c'),('Excavator','RhymOne','84cd8adb')]
@@ -48,6 +48,8 @@ WEIGHT=13390000
 # Runs as the title screen is parsed, long before the game's modules arrive: a press on Drive is kept and app.js
 # acts on it when the island is ready. Until then these keys and canvas touches must not reach the half-built game.
 GATE='''(()=>{const B=document.body,ring=document.querySelector('.spin'),num=ring.lastChild,d=document.getElementById('drive'),say=document.getElementById('wait'),off=()=>B.classList.contains('cv')||B.classList.contains('nogl');
+// gustavoaaguiar.com/#cv is the plain CV, there before anything else has loaded
+if(location.hash==='#cv')B.classList.add('cv');
 const g=window.gate={ready:false,pressed:false,held:null,
 press(){if(g.pressed||off())return;g.pressed=true;d.classList.add('go');d.setAttribute('aria-busy','true');say.textContent='Loading the island. The drive starts when it is ready.';},
 drop(){g.pressed=false;g.held=null;d.classList.remove('go');d.removeAttribute('aria-busy');say.textContent='Loading the island';}};
@@ -132,5 +134,5 @@ M={m:f'{i+1:02d}' for i,m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct 
 iso=lambda t:t if ' ' not in t else t.split()[1]+'-'+M[t.split()[0]]
 work=[{"name":n,"position":r,"location":pl,"startDate":iso(x),**({} if y=='Present' else {"endDate":iso(y)}),**({"highlights":P} if P else {})} for n,pl,a,b,R in XP for r,x,y,P in R]
 json.dump({"$schema":"https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json","basics":{"name":"Gustavo Aguiar","label":ROLE,"email":MAIL,"summary":ABOUT,"location":{"city":"Lisbon","countryCode":"PT"},"profiles":[{"network":"LinkedIn","url":LI},{"network":"GitHub","url":GH}]},"work":work,"education":[{"institution":"Instituto Superior Técnico","area":"Computer Science","studyType":"B.Eng.","startDate":EDU[2],"endDate":EDU[3],"score":"17/20"}],"projects":[{"name":n,**({"url":u} if u else {}),"description":t} for n,u,t in PRJ],"skills":[{"name":a,"keywords":b.split(', ')} for a,b in SK]},open(O+'/resume.json','w'),indent=1,ensure_ascii=False)
-open(O+'/llms.txt','w').write(f'# Gustavo Aguiar\n\n> {ABOUT} Raised in Porto Martins, Terceira, Azores.\n\nThe page is a small driving game on the real island of Terceira. All of its text is in the HTML.\n\n## CV\n\n- [CV in Markdown](cv.md): the full CV\n- [CV as PDF](cv.pdf)\n- [JSON Resume](resume.json): structured data\n- [The story](story.md): what the drive tells\n\n## Contact\n\n- {MAIL}\n- {LI}\n- {GH}\n')
+open(O+'/llms.txt','w').write(f'# Gustavo Aguiar\n\n> {ABOUT} Raised in Porto Martins, Terceira, Azores.\n\nThe page is a small driving game on the real island of Terceira. All of its text is in the HTML.\n\n## CV\n\n- [CV in Markdown](cv.md): the full CV\n- [CV on the page](https://gustavoaaguiar.com/#cv): the same, for people\n- [CV as PDF](cv.pdf)\n- [JSON Resume](resume.json): structured data\n- [The story](story.md): what the drive tells\n\n## Contact\n\n- {MAIL}\n- {LI}\n- {GH}\n')
 print('wrote index.html, cv.md, story.md, resume.json and llms.txt. Now: npm run pdf')

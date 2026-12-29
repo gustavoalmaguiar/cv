@@ -5,7 +5,7 @@ My CV is a small driving game on the real island of Terceira, in the Azores, whe
 - **Drive:** hold `↑`. The road steers until you do: `←` `→` take the wheel, `Space` while turning to drift, `H` to honk, `N` for the next song. On a phone, hold anywhere and slide; a second finger drifts.
 - **Play for it:** nine places, nine short challenges, silver and gold. You cannot lose, and holding `↑` always gets you to the end.
 - **Music:** the truck radio plays Vtype. The songs are theirs and are not in this repository; the game runs fine without them.
-- **In a hurry:** press `CV` for the plain version, or read [cv.md](site/cv.md) or the [PDF](site/cv.pdf).
+- **In a hurry:** press `CV` for the plain version, go straight to [gustavoaaguiar.com/#cv](https://gustavoaaguiar.com/#cv), or read [cv.md](site/cv.md) or the [PDF](site/cv.pdf).
 - There are six side quests. I am not telling you where.
 
 The island is real: elevation, satellite ground, 187 km of road and 27,548 buildings, all from open data. So are the shop names, bus stops, power lines and crossings. The people, the parked cars and the washing lines are my own additions.

@@ -6,7 +6,7 @@ me@gustavoaaguiar.com | linkedin.com/in/gustavoaaguiar | github.com/gustavoalmag
 
 ## About
 
-Engineering manager from the Azores, living in Lisbon. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, where I built the internal AI platform the whole company works with every day. I like building practical software, travelling and side quests.
+Engineering manager who still builds. I lead development, R&D and agentic engineering in Products and Platforms at much. Consulting, and I built the AI platform the whole company uses every day. From the Azores, living in Lisbon. I like practical software, travelling and side quests.
 
 ## Experience
 
@@ -14,31 +14,31 @@ Engineering manager from the Azores, living in Lisbon. I lead development, R&D a
 
 **Engineering Manager, Products and Platforms** (May 2026 – Present)
 
-- Built the internal AI platform alone: a web app on the Claude Agent SDK that connects all internal tools and every internal and customer instance. Used daily by the entire company.
-- Building Shoovels, an Odoo hosting platform growing into a self-service, AI-first ERP implementation platform (work in progress).
-- Leading development, R&D and agentic engineering for the department.
+- Built the internal AI platform alone: one web app on the Claude Agent SDK, connected to every internal tool and every internal and customer instance. Everyone in the company uses it daily, and routine work is now faster and more precise.
+- Building Shoovels, an Odoo hosting platform in beta, with early adopters already on it. It is growing into an AI-first platform where a company can set up its whole ERP by itself.
+- Lead development, R&D and agentic engineering for the department.
 
 **Engineering Manager** (Jul 2025 – May 2026)
 
-- Managed engineering on the delivery side, on billable client projects.
+- Managed 7 people on the delivery side, on billable client projects. Became manager four months after becoming senior.
 
 **Senior Software Engineer** (Mar 2025 – Jul 2025)
 
-- Initiated AI-based workflows and internal workshops, boosting engineering productivity.
-- Refined engineering workflows, improving team efficiency and code quality standards.
 - Led complex Odoo ERP projects for key clients and mentored junior engineers.
+- Introduced AI-based workflows and started internal workshops.
+- Reworked engineering workflows and raised code quality standards.
 
 **Software Engineer** (2023 – Mar 2025)
 
-- Developed, customized and delivered Odoo solutions, achieving top billable rates.
+- Built, customized and delivered Odoo solutions, with the highest percentage of billable hours in the company.
 
 
 ### Manta, an IBM Company (Lisbon, Portugal), 2022 – 2023
 
 **Junior Software Engineer** (2022 – 2023)
 
-- Developed complex SQL parsers (ANTLR) and entity resolution algorithms for the core data lineage system.
-- Integrated advanced analytics features for predictive data movement insights.
+- Wrote complex SQL parsers (ANTLR) and entity resolution algorithms for the core data lineage system.
+- Integrated analytics features that predict how data moves.
 
 
 ## Education
@@ -47,7 +47,7 @@ Engineering manager from the Azores, living in Lisbon. I lead development, R&D a
 
 ## Projects
 
-- [A lap of Terceira](https://github.com/gustavoalmaguiar/CV): This CV as a driving game on the real island (three.js, WebAssembly, open map and satellite data).
+- [A lap of Terceira](https://github.com/gustavoalmaguiar/CV): This CV as a driving game on the real island. Play it at gustavoaaguiar.com. Public code, built with three.js, WebAssembly and open map and satellite data.
 
 ## Skills
 
@@ -55,4 +55,4 @@ Engineering manager from the Azores, living in Lisbon. I lead development, R&D a
 - **AI**: Claude Agent SDK, internal agent platforms and tooling
 - **Web**: React, Next.js, Vue.js, Spring Boot, REST APIs, HTML, CSS
 - **Frameworks and databases**: Odoo, ANTLR, SQL, PostgreSQL, H2, BigQuery, Redshift, Snowflake
-- **Tools and DevOps**: Git, Docker, Kubernetes, Openshift, AWS, Maven, Cypress, JMeter
+- **Tools and DevOps**: Git, Docker, Kubernetes, OpenShift, AWS, Maven, Cypress, JMeter
